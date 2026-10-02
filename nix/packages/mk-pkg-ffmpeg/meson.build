@@ -170,6 +170,9 @@ audio_default_options = [
 
 # https://github.com/media-kit/libmpv-android-video-build/blob/7353af784df9bab3256acd8d90f208024d16ab96/buildscripts/flavors/default.sh
 video_default_options = [
+    # SadoTV: 50i yayınları 50p'ye açmak için taramasız çevirme filtreleri (LGPL)
+    '--enable-filter=bwdif',
+    '--enable-filter=yadif',
     # decoders
     '--enable-decoder=flv',
     '--enable-decoder=h263',
