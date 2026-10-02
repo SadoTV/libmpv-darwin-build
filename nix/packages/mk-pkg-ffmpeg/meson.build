@@ -171,6 +171,18 @@ audio_default_options = [
 # https://github.com/media-kit/libmpv-android-video-build/blob/7353af784df9bab3256acd8d90f208024d16ab96/buildscripts/flavors/default.sh
 video_default_options = [
     # SadoTV: 50i yayınları 50p'ye açmak için taramasız çevirme filtreleri (LGPL)
+    '--enable-decoder=truehd',
+    '--enable-decoder=mlp',
+    '--enable-parser=av1',
+    '--enable-parser=vp9',
+    '--enable-parser=opus',
+    '--enable-parser=mlp',
+    '--enable-parser=dvbsub',
+    '--enable-parser=dvdsub',
+    '--enable-parser=dvd_nav',
+    '--enable-demuxer=h264',
+    '--enable-demuxer=mlp',
+    '--enable-demuxer=truehd',
     '--enable-filter=bwdif',
     '--enable-filter=yadif',
     # decoders
