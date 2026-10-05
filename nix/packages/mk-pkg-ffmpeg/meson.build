@@ -185,6 +185,12 @@ video_default_options = [
     '--enable-demuxer=truehd',
     '--enable-filter=bwdif',
     '--enable-filter=yadif',
+    # SadoTV: hafif 50p (her alan ayrı kare; büyütmeyi ekran kartı yapar) ve küçük pencere için
+    # görüntüyü küçültme; format dönüşümleri de scale ister
+    '--enable-filter=separatefields',
+    '--enable-filter=setsar',
+    '--enable-filter=scale',
+    '--enable-filter=format',
     # decoders
     '--enable-decoder=flv',
     '--enable-decoder=h263',
