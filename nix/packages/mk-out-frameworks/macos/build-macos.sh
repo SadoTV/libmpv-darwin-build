@@ -10,7 +10,7 @@ find ${DEPS} -name "*.dylib" -type f | while read DYLIB; do
     echo "${DYLIB}"
 
     # create framework name: libavcodec.59.dylib -> Avcodec
-    FRAMEWORK_NAME=$(basename $DYLIB .dylib | sed 's/\.[0-9]*$//' | sed 's/^lib//')
+    FRAMEWORK_NAME=$(basename $DYLIB .dylib | sed 's/\.[0-9]*$//' | sed 's/^lib//' | tr -d '-')
     FRAMEWORK_NAME="$(tr '[:lower:]' '[:upper:]' <<<${FRAMEWORK_NAME:0:1})${FRAMEWORK_NAME:1}"
 
     # framework dir
@@ -65,7 +65,7 @@ find ${DEPS} -name "*.dylib" -type f | while read DYLIB; do
         tail -n +2 |
         grep "@rpath" |
         while read DEP; do
-            DEP_NAME=$(basename $DEP .dylib | sed 's/\.[0-9]*$//' | sed 's/^lib//')
+            DEP_NAME=$(basename $DEP .dylib | sed 's/\.[0-9]*$//' | sed 's/^lib//' | tr -d '-')
             DEP_NAME="$(tr '[:lower:]' '[:upper:]' <<<${DEP_NAME:0:1})${DEP_NAME:1}"
 
             NEW_DEP="@rpath/${DEP_NAME}.framework/Versions/A/${DEP_NAME}"

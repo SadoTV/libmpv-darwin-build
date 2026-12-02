@@ -57,8 +57,11 @@ if arch != archs.universal then
         ffmpeg
         mbedtls
       ]
-      ++ pkgs.lib.optionals (flavor == flavors.encodersgpl) [
+      # SadoTV: video-default'ta da fftools-ffi (CarPlay için telefonda HLS dönüştürme)
+      ++ pkgs.lib.optionals (flavor == flavors.encodersgpl || (variant == variants.video && flavor == flavors.default)) [
         fftoolsFfi
+      ]
+      ++ pkgs.lib.optionals (flavor == flavors.encodersgpl) [
         libvorbis
         libogg
       ]
